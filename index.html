@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="نمایش وضعیت هوا و پیش‌بینی هفت‌روزه شهرها">
+  <title>هوای شهر من</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+
+  <main class="container">
+
+    <!-- معرفی صفحه -->
+    <header class="page-header">
+      <div>
+        <span class="eyebrow">آب‌وهوا در یک نگاه</span>
+        <h1>هوای شهر من</h1>
+        <p>وضعیت هوا و پیش‌بینی هفت‌روزه شهر موردنظرتان</p>
+      </div>
+    </header>
+
+    <!-- فرم جستجوی شهر -->
+    <section class="panel search-section" aria-labelledby="search-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="search-title">جستجوی شهر</h2>
+          <p>نام شهر را به فارسی یا انگلیسی وارد کنید.</p>
+        </div>
+        <span class="section-number">۱</span>
+      </div>
+
+      <form id="search-form">
+        <div class="form-field">
+          <label for="city-input">نام شهر</label>
+          <input
+            type="text"
+            id="city-input"
+            name="city"
+            placeholder="مثلاً تهران یا Tabriz"
+            autocomplete="off"
+            dir="auto"
+          >
+        </div>
+
+        <button type="submit" id="search-button">جستجوی هوا</button>
+      </form>
+
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- نتایج انتخاب شهر -->
+    <section id="city-results" class="panel city-results" aria-labelledby="results-title" hidden>
+      <div class="section-heading">
+        <div>
+          <h2 id="results-title">انتخاب شهر</h2>
+          <p>شهر موردنظر خود را انتخاب کنید.</p>
+        </div>
+        <span class="section-number">۲</span>
+      </div>
+
+      <div id="city-results-list" class="city-results-list"></div>
+    </section>
+
+    <!-- کارت هوای فعلی -->
+    <section id="current-weather" class="weather-section" aria-labelledby="current-title" hidden>
+      <div class="section-heading section-heading-outside">
+        <div>
+          <h2 id="current-title">وضعیت هوای فعلی</h2>
+          <p>اطلاعات فعلی از Open-Meteo</p>
+        </div>
+        <span class="section-number">۳</span>
+      </div>
+
+      <article class="current-weather-card">
+        <div class="current-weather-top">
+          <div class="current-location">
+            <span class="location-label">وضعیت هوا در</span>
+            <h3 id="weather-location"></h3>
+            <span id="weather-description" class="weather-description"></span>
+          </div>
+
+          <div class="current-temperature">
+            <span id="weather-icon" class="weather-icon" aria-hidden="true"></span>
+            <bdi id="temperature-value" class="temperature-value" dir="ltr"></bdi>
+            <span class="temperature-unit">سانتی‌گراد</span>
+          </div>
+        </div>
+
+        <div class="weather-details">
+          <div class="weather-detail">
+            <span class="detail-icon" aria-hidden="true">🌡️</span>
+            <div>
+              <span class="detail-label">دمای احساسی</span>
+              <strong><bdi id="apparent-temperature" dir="ltr"></bdi></strong>
+            </div>
+          </div>
+          <div class="weather-detail">
+            <span class="detail-icon" aria-hidden="true">💧</span>
+            <div>
+              <span class="detail-label">رطوبت</span>
+              <strong><bdi id="humidity" dir="ltr"></bdi></strong>
+            </div>
+          </div>
+          <div class="weather-detail">
+            <span class="detail-icon" aria-hidden="true">💨</span>
+            <div>
+              <span class="detail-label">سرعت باد</span>
+              <strong><bdi id="wind-speed" dir="ltr"></bdi></strong>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- پیش‌بینی هفت‌روزه -->
+    <section id="forecast" class="panel forecast-section" aria-labelledby="forecast-title" hidden>
+      <div class="section-heading">
+        <div>
+          <h2 id="forecast-title">پیش‌بینی هفت‌روزه</h2>
+          <p>امروز و شش روز آینده</p>
+        </div>
+        <span class="section-number">۴</span>
+      </div>
+
+      <div id="forecast-grid" class="forecast-grid"></div>
+
+      <template id="forecast-card-template">
+        <article class="forecast-card">
+          <h3></h3>
+          <span class="forecast-icon" role="img"></span>
+          <strong class="forecast-high" title="بیشترین دما" dir="ltr"></strong>
+          <span class="forecast-low" title="کمترین دما" dir="ltr"></span>
+          <span class="forecast-rain"></span>
+        </article>
+      </template>
+    </section>
+
+    <footer class="page-footer">
+      <span>هوای شهر من</span>
+      <span>داده‌های هوا از Open-Meteo</span>
+    </footer>
+
+  </main>
+
+</body>
+</html>

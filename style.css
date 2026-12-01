@@ -1,0 +1,513 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap');
+
+/* تنظیمات پایه صفحه */
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --page-bg: #f3f6fb;
+  --surface: #ffffff;
+  --text: #182230;
+  --muted: #667085;
+  --border: #e4e9f0;
+  --primary: #2563eb;
+  --radius: 16px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--page-bg);
+  color: var(--text);
+  font-family: 'Vazirmatn', Tahoma, sans-serif;
+  line-height: 1.7;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+/* چیدمان کلی صفحه */
+.container {
+  width: min(1100px, calc(100% - 40px));
+  margin: 48px auto;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.eyebrow {
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.page-header h1 {
+  margin: 4px 0;
+  font-size: 32px;
+  line-height: 1.4;
+}
+
+.page-header p,
+.section-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.section-number {
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: #eaf1ff;
+  color: #2454b8;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+}
+
+/* ظاهر مشترک بخش‌ها */
+.panel {
+  margin-bottom: 22px;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 4px 18px rgba(16, 24, 40, 0.035);
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.section-heading h2 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.section-heading-outside {
+  margin-bottom: 14px;
+}
+
+/* فرم جستجوی شهر */
+#search-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.form-field {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 7px;
+}
+
+.form-field label {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.form-field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid #cfd7e3;
+  border-radius: 10px;
+  outline: none;
+  background: #fff;
+  color: var(--text);
+}
+
+.form-field input::placeholder {
+  color: #98a2b3;
+}
+
+.form-field input:focus-visible {
+  border-color: var(--primary);
+  outline: 3px solid #dbeafe;
+}
+
+#search-button {
+  min-height: 48px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#search-button:hover {
+  background: #1d4ed8;
+}
+
+#search-button:focus-visible {
+  outline: 3px solid #bfdbfe;
+  outline-offset: 2px;
+}
+
+#search-button:disabled {
+  background: #9db5e8;
+  cursor: not-allowed;
+}
+
+/* پیام وضعیت فرم */
+.message {
+  min-height: 22px;
+  margin: 10px 0 0;
+  color: #2454b8;
+  font-size: 13px;
+}
+
+/* فهرست انتخاب شهر */
+.city-results-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.city-option {
+  display: grid;
+  gap: 3px;
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: #fbfcfe;
+  color: var(--text);
+  text-align: right;
+  cursor: pointer;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.city-option:hover {
+  border-color: var(--primary);
+}
+
+.city-option:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.city-option-name {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.city-option-detail {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* کارت وضعیت هوای فعلی */
+.weather-section {
+  margin-bottom: 22px;
+}
+
+.current-weather-card {
+  padding: 24px;
+  border-radius: var(--radius);
+  color: #fff;
+  background: linear-gradient(125deg, #1d5eaf, #2468b4);
+}
+
+.current-weather-card.is-night {
+  background: linear-gradient(125deg, #172554, #344b80);
+}
+
+.current-weather-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 22px;
+}
+
+.location-label {
+  color: #eff6ff;
+  font-size: 13px;
+}
+
+.current-location {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.current-location h3 {
+  margin: 5px 0;
+  font-size: 24px;
+}
+
+.weather-description {
+  color: #eff6ff;
+  font-size: 14px;
+}
+
+.current-temperature {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.weather-icon {
+  font-size: 48px;
+}
+
+.temperature-value {
+  font-size: 54px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.temperature-unit {
+  align-self: flex-end;
+  padding-bottom: 5px;
+  color: #eff6ff;
+  font-size: 12px;
+}
+
+.weather-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.weather-detail {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.detail-icon {
+  font-size: 23px;
+}
+
+.weather-detail div {
+  display: grid;
+  gap: 1px;
+}
+
+.detail-label {
+  color: #eff6ff;
+  font-size: 12px;
+}
+
+.weather-detail strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* شبکه کارت‌های پیش‌بینی هفت‌روزه */
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.forecast-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 13px 7px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fbfcfe;
+  text-align: center;
+}
+
+.forecast-card h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.forecast-icon {
+  font-size: 25px;
+  line-height: 1.5;
+}
+
+.forecast-high {
+  font-size: 15px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.forecast-low {
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.forecast-rain {
+  color: #3575c8;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+/* پابرگ صفحه */
+.page-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 2px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* فضای کارت‌ها در عرض‌های نزدیک به مرز دسکتاپ */
+@media (600px <= width < 760px) {
+  .forecast-section {
+    padding: 14px;
+  }
+
+  .forecast-grid {
+    gap: 5px;
+  }
+
+  .forecast-card {
+    padding: 12px 4px;
+  }
+
+  .forecast-high,
+  .forecast-low {
+    font-size: 12px;
+  }
+}
+
+/* چیدمان صفحه‌های باریک‌تر از 600 پیکسل */
+@media (width < 600px) {
+  .container {
+    width: calc(100% - 28px);
+    margin: 28px auto;
+  }
+
+  .page-header {
+    align-items: flex-start;
+  }
+
+  .page-header h1 {
+    font-size: 27px;
+  }
+
+  .panel {
+    padding: 17px;
+  }
+
+  #search-form {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  #search-button {
+    width: 100%;
+  }
+
+  .city-results-list {
+    grid-template-columns: 1fr;
+  }
+
+  .current-weather-card {
+    padding: 19px;
+  }
+
+  .current-weather-top {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .current-temperature {
+    gap: 8px;
+  }
+
+  .weather-icon {
+    font-size: 38px;
+  }
+
+  .temperature-value {
+    font-size: 46px;
+  }
+
+  .weather-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .forecast-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .forecast-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    text-align: right;
+  }
+
+  .forecast-card h3 {
+    white-space: normal;
+  }
+
+  .forecast-icon {
+    font-size: 22px;
+  }
+
+  .forecast-rain {
+    text-align: left;
+  }
+
+  .page-footer {
+    flex-direction: column;
+    gap: 3px;
+  }
+}
+
+/* تنظیم جزئیات در موبایل‌های باریک */
+@media (max-width: 360px) {
+  .container {
+    width: calc(100% - 20px);
+  }
+
+  .panel {
+    padding: 13px;
+  }
+
+  .current-weather-card {
+    padding: 15px;
+  }
+
+  .weather-details {
+    gap: 10px 6px;
+  }
+
+  .weather-detail {
+    gap: 6px;
+  }
+
+  .forecast-card {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 5px;
+    padding: 9px 7px;
+  }
+}
