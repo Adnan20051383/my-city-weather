@@ -164,12 +164,73 @@ input {
   cursor: not-allowed;
 }
 
+/* دکمه تغییر واحد و شهرهای اخیر */
+.unit-toggle,
+.recent-city {
+  border: 1px solid #cfd7e3;
+  border-radius: 10px;
+  background: var(--surface);
+  color: #2454b8;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.unit-toggle {
+  flex: 0 0 auto;
+  padding: 9px 13px;
+  font-size: 13px;
+}
+
+.unit-toggle:hover,
+.recent-city:hover:not(:disabled) {
+  background: #eaf1ff;
+}
+
+.unit-toggle:focus-visible,
+.recent-city:focus-visible {
+  outline: 3px solid #bfdbfe;
+  outline-offset: 2px;
+}
+
+.recent-cities {
+  margin-top: 16px;
+}
+
+.recent-cities h3 {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.recent-cities-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.recent-city {
+  max-width: 100%;
+  padding: 6px 12px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.recent-city:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 /* پیام وضعیت فرم */
 .message {
   min-height: 22px;
   margin: 10px 0 0;
   color: #2454b8;
   font-size: 13px;
+}
+
+.message.is-warning {
+  color: #92400e;
 }
 
 /* فهرست انتخاب شهر */

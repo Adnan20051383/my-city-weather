@@ -20,6 +20,7 @@
         <h1>هوای شهر من</h1>
         <p>وضعیت هوا و پیش‌بینی هفت‌روزه شهر موردنظرتان</p>
       </div>
+      <button type="button" id="unit-toggle" class="unit-toggle" dir="ltr" aria-label="تغییر واحد دما" aria-pressed="false">°C / °F</button>
     </header>
 
     <!-- فرم جستجوی شهر -->
@@ -47,6 +48,12 @@
 
         <button type="submit" id="search-button">جستجوی هوا</button>
       </form>
+
+      <!-- شهرهای اخیر -->
+      <div id="recent-cities" class="recent-cities" hidden>
+        <h3>شهرهای اخیر</h3>
+        <div id="recent-cities-list" class="recent-cities-list"></div>
+      </div>
 
       <p id="message" class="message" role="status" aria-live="polite"></p>
     </section>
@@ -85,7 +92,7 @@
           <div class="current-temperature">
             <span id="weather-icon" class="weather-icon" aria-hidden="true"></span>
             <bdi id="temperature-value" class="temperature-value" dir="ltr"></bdi>
-            <span class="temperature-unit">سانتی‌گراد</span>
+            <span id="temperature-unit" class="temperature-unit">سانتی‌گراد</span>
           </div>
         </div>
 
