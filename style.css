@@ -572,3 +572,9 @@ input {
     padding: 9px 7px;
   }
 }
+
+/* نمایش خوانای کد وضعیت ناشناخته */
+.forecast-icon.is-unknown {
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}

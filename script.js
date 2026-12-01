@@ -127,6 +127,11 @@ function readCache(city) {
   if (!Number.isFinite(entry?.savedAt) || !entry?.data?.current || !entry?.data?.daily) {
     return null;
   }
+  const daily = entry.data.daily;
+  const fields = ['time', 'weather_code', 'temperature_2m_max', 'temperature_2m_min', 'precipitation_probability_max'];
+  if (!fields.every(field => Array.isArray(daily[field]) && daily[field].length === 7)) {
+    return null;
+  }
   return entry;
 }
 
@@ -235,7 +240,8 @@ function renderForecast(daily) {
 
     card.querySelector('h3').textContent = day;
     const icon = card.querySelector('.forecast-icon');
-    icon.textContent = weather.icon;
+    icon.textContent = weather.label === 'نامشخص' ? weather.label : weather.icon;
+    icon.classList.toggle('is-unknown', weather.label === 'نامشخص');
     icon.setAttribute('aria-label', weather.label);
     icon.title = weather.label;
     card.querySelector('.forecast-high').textContent = high;
